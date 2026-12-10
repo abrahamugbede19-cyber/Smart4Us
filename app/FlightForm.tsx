@@ -5,8 +5,16 @@ import { DOMESTIC_AIRPORTS, INTERNATIONAL_AIRPORTS } from "../data/airports";
 export default function FlightForm({ phoneNumber = "2347069150984" }) {
   const [airportType, setAirportType] = useState("domestic");
   const [form, setForm] = useState({
-    from: "", to: "", departureDate: "", departureTime: "",
-    arrivalDate: "", arrivalTime: "", passengers: "1", name: "", phone: "", notes: "",
+    from: "", 
+    to: "", 
+    departureDate: "", 
+    departureTime: "",
+    arrivalDate: "", 
+    arrivalTime: "", 
+    passengers: "1", 
+    name: "", 
+    phone: "", 
+    notes: "",
   });
 
   const currentAirports = airportType === "domestic" ? DOMESTIC_AIRPORTS : INTERNATIONAL_AIRPORTS;
@@ -21,8 +29,8 @@ export default function FlightForm({ phoneNumber = "2347069150984" }) {
     setForm((prev) => ({ ...prev, from: "", to: "" }));
   };
 
-  const fromAirport = currentAirports.find((a) => a.code === form.from);
-  const toAirport = currentAirports.find((a) => a.code === form.to);
+  const fromAirport = currentAirports.find((a: any) => a.code === form.from);
+  const toAirport = currentAirports.find((a: any) => a.code === form.to);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,7 +51,7 @@ export default function FlightForm({ phoneNumber = "2347069150984" }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {/* Airport type selector */}
       <div className="md:col-span-2">
         <label className="block text-sm font-semibold mb-2">Airport Type</label>
@@ -51,14 +59,16 @@ export default function FlightForm({ phoneNumber = "2347069150984" }) {
           <label className="flex items-center gap-2 cursor-pointer">
             <input type="radio" name="airportType" value="domestic"
               checked={airportType === "domestic"}
-              onChange={() => handleTypeChange("domestic")} />
-            <span>Domestic Airport</span>
+              onChange={() => handleTypeChange("domestic")} 
+              className="w-4 h-4 text-blue-600" />
+            <span className="text-gray-700">Domestic Airport</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input type="radio" name="airportType" value="international"
               checked={airportType === "international"}
-              onChange={() => handleTypeChange("international")} />
-            <span>International Airport</span>
+              onChange={() => handleTypeChange("international")} 
+              className="w-4 h-4 text-blue-600" />
+            <span className="text-gray-700">International Airport</span>
           </label>
         </div>
       </div>
@@ -66,51 +76,51 @@ export default function FlightForm({ phoneNumber = "2347069150984" }) {
       {/* From */}
       <div>
         <label className="block text-sm font-semibold mb-1">From <span className="text-red-500">*</span></label>
-        <select name="from" value={form.from} onChange={handleChange} required className="border p-3 rounded w-full bg-white">
+        <select name="from" value={form.from} onChange={handleChange} required className="border border-gray-300 p-3 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none">
           <option value="">Select departure airport…</option>
-          {currentAirports.map((a) => (
+          {currentAirports.map((a: any) => (
             <option key={a.code} value={a.code}>{a.city} — {a.name} ({a.code})</option>
           ))}
         </select>
         <input type="text" readOnly value={fromAirport?.address || ""} placeholder="Address will appear here"
-          className="border p-2 rounded w-full mt-1 bg-gray-100 text-sm text-gray-600" />
+          className="border border-gray-200 p-2 rounded-lg w-full mt-2 bg-gray-50 text-sm text-gray-600" />
       </div>
 
       {/* To */}
       <div>
         <label className="block text-sm font-semibold mb-1">To <span className="text-red-500">*</span></label>
-        <select name="to" value={form.to} onChange={handleChange} required className="border p-3 rounded w-full bg-white">
+        <select name="to" value={form.to} onChange={handleChange} required className="border border-gray-300 p-3 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none">
           <option value="">Select destination airport…</option>
-          {currentAirports.map((a) => (
+          {currentAirports.map((a: any) => (
             <option key={a.code} value={a.code}>{a.city} — {a.name} ({a.code})</option>
           ))}
         </select>
         <input type="text" readOnly value={toAirport?.address || ""} placeholder="Address will appear here"
-          className="border p-2 rounded w-full mt-1 bg-gray-100 text-sm text-gray-600" />
+          className="border border-gray-200 p-2 rounded-lg w-full mt-2 bg-gray-50 text-sm text-gray-600" />
       </div>
 
       {/* Date/Time */}
       <div>
         <label className="block text-sm font-semibold mb-1">Departure Date <span className="text-red-500">*</span></label>
-        <input type="date" name="departureDate" value={form.departureDate} onChange={handleChange} required className="border p-3 rounded w-full" />
+        <input type="date" name="departureDate" value={form.departureDate} onChange={handleChange} required className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
       <div>
         <label className="block text-sm font-semibold mb-1">Preferred Departure Time</label>
-        <input type="time" name="departureTime" value={form.departureTime} onChange={handleChange} className="border p-3 rounded w-full" />
+        <input type="time" name="departureTime" value={form.departureTime} onChange={handleChange} className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
       <div>
         <label className="block text-sm font-semibold mb-1">Return/Arrival Date</label>
-        <input type="date" name="arrivalDate" value={form.arrivalDate} onChange={handleChange} className="border p-3 rounded w-full" />
+        <input type="date" name="arrivalDate" value={form.arrivalDate} onChange={handleChange} className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
       <div>
         <label className="block text-sm font-semibold mb-1">Preferred Arrival Time</label>
-        <input type="time" name="arrivalTime" value={form.arrivalTime} onChange={handleChange} className="border p-3 rounded w-full" />
+        <input type="time" name="arrivalTime" value={form.arrivalTime} onChange={handleChange} className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
 
       {/* Passengers */}
       <div>
         <label className="block text-sm font-semibold mb-1">Passengers <span className="text-red-500">*</span></label>
-        <select name="passengers" value={form.passengers} onChange={handleChange} required className="border p-3 rounded w-full bg-white">
+        <select name="passengers" value={form.passengers} onChange={handleChange} required className="border border-gray-300 p-3 rounded-lg w-full bg-white focus:ring-2 focus:ring-blue-500 outline-none">
           {[1,2,3,4,5,6,7,8,9,10].map((n) => (
             <option key={n} value={n}>{n} {n === 1 ? "Passenger" : "Passengers"}</option>
           ))}
@@ -121,23 +131,23 @@ export default function FlightForm({ phoneNumber = "2347069150984" }) {
       {/* Name + Phone */}
       <div>
         <label className="block text-sm font-semibold mb-1">Your Name <span className="text-red-500">*</span></label>
-        <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g., Ada Okafor" required className="border p-3 rounded w-full" />
+        <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="e.g., Ada Okafor" required className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
       <div>
         <label className="block text-sm font-semibold mb-1">Your Phone <span className="text-red-500">*</span></label>
-        <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="e.g., 0706 915 0984" required className="border p-3 rounded w-full" />
+        <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="e.g., 0706 915 0984" required className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
 
       {/* Notes */}
       <div className="md:col-span-2">
         <label className="block text-sm font-semibold mb-1">Additional Notes</label>
         <textarea name="notes" value={form.notes} onChange={handleChange} rows={3}
-          placeholder="Cabin class, baggage, special requests…" className="border p-3 rounded w-full" />
+          placeholder="Cabin class, baggage, special requests…" className="border border-gray-300 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500 outline-none" />
       </div>
 
       {/* Submit */}
-      <div className="md:col-span-2">
-        <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded transition w-full">
+      <div className="md:col-span-2 mt-2">
+        <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg transition w-full text-lg shadow-lg">
           Get Best Price on WhatsApp
         </button>
       </div>
