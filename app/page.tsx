@@ -12,8 +12,8 @@ export default function Home() {
       
       <Navbar />
 
-      {/* HERO WITH VIDEO BACKGROUND */}
-      <section className="relative h-[65vh] flex items-center justify-center text-center overflow-hidden">
+      {/* HERO WITH VIDEO BACKGROUND (Moderate Size) */}
+      <section className="relative h-64 md:h-80 flex items-center justify-center text-center overflow-hidden">
         
         {/* The Video */}
         <video
@@ -31,10 +31,10 @@ export default function Home() {
 
         {/* Text Content */}
         <div className="relative z-20 text-white px-4 max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight drop-shadow-lg">
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
             Book Your Next Flight <span className="text-sky-400">with Ease</span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto drop-shadow-md">
+          <p className="text-sm md:text-lg text-gray-100 max-w-xl mx-auto drop-shadow-md">
             We find the best deals on domestic and international flights.
             Fill in your details below and get a quote instantly via WhatsApp.
           </p>
@@ -42,11 +42,11 @@ export default function Home() {
       </section>
 
       {/* FORM SECTION */}
-      <section className="px-4 -mt-12 pb-20 relative z-30 flex-grow">
-        <div className="bg-white p-6 md:p-10 rounded-2xl shadow-2xl max-w-4xl mx-auto border border-gray-100">
-          <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold text-slate-800">Request a Flight Quote</h3>
-            <p className="text-gray-500 text-sm mt-2">Fields marked <span className="text-red-500">*</span> are required.</p>
+      <section className="px-4 -mt-10 pb-16 relative z-30 flex-grow">
+        <div className="bg-white p-6 md:p-8 rounded-2xl shadow-2xl max-w-3xl mx-auto border border-gray-100">
+          <div className="text-center mb-6">
+            <h3 className="text-2xl font-bold text-slate-800">Request a Flight Quote</h3>
+            <p className="text-gray-500 text-sm mt-1">Fields marked <span className="text-red-500">*</span> are required.</p>
           </div>
           
           <FlightForm phoneNumber={phoneNumber} />
@@ -54,18 +54,18 @@ export default function Home() {
       </section>
 
       {/* FOOTER (Sky Blue) */}
-      <footer className="bg-sky-500 text-white py-12">
+      <footer className="bg-sky-500 text-white py-10">
         <div className="container mx-auto px-6 text-center">
-          <h3 className="text-2xl font-bold mb-2">Smart4Us Flight</h3>
+          <h3 className="text-xl font-bold mb-2">Smart4Us Flight</h3>
           <p className="text-sm mb-1 text-sky-100">A brand of SMART TECH AND ENERGY SOLUTION 4US LTD</p>
-          <p className="text-sm mb-6 text-sky-100">RC Number: 7366411 | Lagos State, Nigeria</p>
+          <p className="text-sm mb-4 text-sky-100">RC Number: 7366411 | Lagos State, Nigeria</p>
           <p className="text-sm mb-2">
             Email: <a href="mailto:SMART.4US@YAHOO.COM" className="hover:text-sky-200 font-semibold underline">SMART.4US@YAHOO.COM</a>
           </p>
           <p className="text-sm">
             Phone/WhatsApp: <a href={`https://wa.me/${phoneNumber}`} className="hover:text-sky-200 font-semibold underline">+{phoneNumber}</a>
           </p>
-          <div className="mt-8 pt-6 border-t border-sky-400 text-xs text-sky-100">
+          <div className="mt-6 pt-4 border-t border-sky-400 text-xs text-sky-100">
             © {new Date().getFullYear()} SMART TECH AND ENERGY SOLUTION 4US LTD. All rights reserved.
           </div>
         </div>

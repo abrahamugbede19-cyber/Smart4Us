@@ -1,8 +1,12 @@
 import Link from "next/link";
+import Navbar from "../components/Navbar"; // <-- IMPORTED NAVBAR HERE
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      
+      <Navbar /> {/* <-- ADDED NAVBAR HERE */}
+
       {/* HERO SECTION */}
       <section className="bg-slate-900 text-white py-20 px-6 text-center">
         <div className="max-w-4xl mx-auto">
@@ -16,7 +20,7 @@ export default function AboutPage() {
       </section>
 
       {/* MAIN CONTENT */}
-      <section className="container mx-auto px-6 py-16 max-w-5xl">
+      <section className="container mx-auto px-6 py-16 max-w-5xl flex-grow">
         
         {/* WELCOME */}
         <div className="mb-16">
@@ -31,7 +35,7 @@ export default function AboutPage() {
 
         {/* OUR SERVICES */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-slate-800 mb-8 border-b-2 border-blue-500 inline-block pb-2">Our Services</h2>
+          <h2 className="text-3xl font-bold text-slate-800 mb-8 border-b-2 border-sky-500 inline-block pb-2">Our Services</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
             
@@ -74,7 +78,7 @@ export default function AboutPage() {
         </div>
 
         {/* WHY CHOOSE US */}
-        <div className="mb-16 bg-blue-50 p-8 rounded-2xl">
+        <div className="mb-16 bg-sky-50 p-8 rounded-2xl">
           <h2 className="text-3xl font-bold text-slate-800 mb-6 text-center">Why Choose Smart4Us Flight?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg text-gray-700">
             <div className="flex items-center gap-3"><span className="text-green-500">✅</span> Comprehensive travel solutions</div>
@@ -94,7 +98,7 @@ export default function AboutPage() {
           </p>
           <Link 
             href="/#form" 
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full transition shadow-lg text-lg inline-block"
+            className="bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 px-10 rounded-full transition shadow-lg text-lg inline-block"
           >
             Book a Flight Now
           </Link>
