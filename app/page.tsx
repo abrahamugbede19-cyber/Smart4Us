@@ -1,29 +1,59 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FlightForm from "./FlightForm";
 import Navbar from "./components/Navbar";
 
 export default function Home() {
   const phoneNumber = "2347069150984";
 
+  // --- VIDEO SLIDESHOW LOGIC ---
+  const [currentVideo, setCurrentVideo] = useState(0);
+  // Make sure video2 and video3 are actually in your public folder!
+  const videos = ["/video1.mp4", "/video2.mp4", "/video3.mp4"]; 
+
+  useEffect(() => {
+    // 7000ms = 7 seconds. 
+    const timer = setInterval(() => {
+      setCurrentVideo((prev) => (prev + 1) % videos.length);
+    }, 7000); 
+    return () => clearInterval(timer);
+  }, [videos.length]);
+
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800 flex flex-col">
       
+      {/* LOGO HEADER */}
+      <div className="bg-white py-3 px-6 shadow-sm flex justify-center md:justify-start items-center">
+         <Link href="/">
+           <Image 
+             src="/logo.png" 
+             alt="Smart4Us Logo" 
+             width={160} 
+             height={50} 
+             className="object-contain"
+             priority 
+           />
+         </Link>
+      </div>
+
       <Navbar />
 
-      {/* HERO WITH VIDEO BACKGROUND (Moderate Size) */}
+      {/* HERO WITH ROTATING VIDEOS (Moderate Size) */}
       <section className="relative h-64 md:h-80 flex items-center justify-center text-center overflow-hidden">
         
         {/* The Video */}
         <video
+          key={currentVideo} 
           autoPlay
           loop
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
-          <source src="/video1.mp4" type="video/mp4" />
+          <source src={videos[currentVideo]} type="video/mp4" />
         </video>
         
         {/* Dark Overlay so text is readable */}
