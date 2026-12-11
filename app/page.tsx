@@ -1,5 +1,6 @@
 import FlightForm from "./FlightForm";
 import { DOMESTIC_AIRPORTS, INTERNATIONAL_AIRPORTS } from "../data/airports";
+import Navbar from "./components/Navbar";
 
 export const metadata = {
   title: "Smart4Us Flight — Domestic & International Flight Booking Nigeria",
@@ -35,11 +36,15 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800">
-      {/* HEADER */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
+      
+      {/* TOP NAVBAR */}
+      <Navbar />
+
+      {/* HEADER WITH LOGO */}
+      <header className="bg-white shadow-md sticky top-0 z-40">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-4">
-            {/* LOGO - Fixed inline styles so it doesn't break */}
+            {/* LOGO */}
             <img 
               src="/logo.png" 
               alt="Smart4Us Flight Logo" 
