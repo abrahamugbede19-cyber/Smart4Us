@@ -9,60 +9,73 @@ import Navbar from "./components/Navbar";
 export default function Home() {
   const phoneNumber = "2347069150984";
 
-  // --- VIDEO SLIDESHOW LOGIC ---
-  const [currentVideo, setCurrentVideo] = useState(0);
-  const videos = ["/video1.mp4", "/video2.mp4", "/video3.mp4"]; 
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentVideo((prev) => (prev + 1) % videos.length);
-    }, 7000); 
-    return () => clearInterval(timer);
-  }, [videos.length]);
+  // We'll use video2 for the main Hero section as requested
+  const heroVideo = "/video2.mp4"; 
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800 flex flex-col">
       
-      {/* LOGO HEADER (Reduced spacing) */}
-      <div className="bg-white py-2 px-6 shadow-sm flex justify-center md:justify-start items-center">
-         <Link href="/">
-           <Image 
-             src="/logo.png" 
-             alt="Smart4Us Logo" 
-             width={120} // Reduced width from 160 to 120
-             height={40} // Reduced height
-             className="object-contain"
-             priority 
-           />
-         </Link>
+      {/* SPLIT HEADER: Logo on Left, Video on Right */}
+      <div className="bg-white flex flex-col md:flex-row items-stretch w-full shadow-sm border-b border-gray-200">
+        
+        {/* Left Side: Logo */}
+        <div className="flex items-center justify-center p-4 md:w-1/3 border-b md:border-b-0 md:border-r border-gray-200">
+          <Link href="/">
+            <Image 
+              src="/logo.png" 
+              alt="Smart4Us Logo" 
+              width={140} 
+              height={45} 
+              className="object-contain"
+              priority 
+            />
+          </Link>
+        </div>
+
+        {/* Right Side: Static/Flowing Video (video1) */}
+        <div className="relative h-28 md:h-auto md:w-2/3 overflow-hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute top-0 left-0 w-full h-full object-cover object-center"
+          >
+            <source src="/video1.mp4" type="video/mp4" />
+          </video>
+          {/* Subtle Overlay for the header video */}
+          <div className="absolute inset-0 bg-black/30"></div>
+          <div className="relative z-10 flex items-center justify-center h-full text-white font-semibold text-lg drop-shadow-md">
+            Your Journey Starts Here
+          </div>
+        </div>
       </div>
 
       <Navbar />
 
-      {/* HERO WITH ROTATING VIDEOS (Moderate Size) */}
-      <section className="relative h-56 md:h-72 flex items-center justify-center text-center overflow-hidden">
+      {/* MAIN HERO WITH VIDEO2 */}
+      <section className="relative h-64 md:h-80 flex items-center justify-center text-center overflow-hidden">
         
-        {/* The Video - Added object-center to keep the subject in the middle */}
+        {/* The Video (video2) */}
         <video
-          key={currentVideo} 
           autoPlay
           loop
           muted
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover object-center z-0"
         >
-          <source src={videos[currentVideo]} type="video/mp4" />
+          <source src={heroVideo} type="video/mp4" />
         </video>
         
-        {/* Lighter Dark Overlay so the video is more visible */}
-        <div className="absolute top-0 left-0 w-full h-full bg-black/40 z-10"></div>
+        {/* Dark Overlay */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
 
-        {/* Text Content (Reduced sizes slightly so it doesn't cover the whole video) */}
-        <div className="relative z-20 text-white px-4 max-w-3xl mx-auto mt-4">
-          <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight drop-shadow-lg">
+        {/* Text Content */}
+        <div className="relative z-20 text-white px-4 max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
             Book Your Next Flight <span className="text-sky-400">with Ease</span>
           </h2>
-          <p className="text-xs md:text-sm text-gray-100 max-w-lg mx-auto drop-shadow-md">
+          <p className="text-sm md:text-lg text-gray-100 max-w-xl mx-auto drop-shadow-md">
             We find the best deals on domestic and international flights.
             Fill in your details below and get a quote instantly via WhatsApp.
           </p>
@@ -70,7 +83,7 @@ export default function Home() {
       </section>
 
       {/* FORM SECTION */}
-      <section className="px-4 -mt-8 pb-16 relative z-30 flex-grow">
+      <section className="px-4 -mt-10 pb-16 relative z-30 flex-grow">
         <div className="bg-white p-6 md:p-8 rounded-2xl shadow-2xl max-w-3xl mx-auto border border-gray-100">
           <div className="text-center mb-6">
             <h3 className="text-2xl font-bold text-slate-800">Request a Flight Quote</h3>
