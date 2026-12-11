@@ -11,11 +11,9 @@ export default function Home() {
 
   // --- VIDEO SLIDESHOW LOGIC ---
   const [currentVideo, setCurrentVideo] = useState(0);
-  // Make sure video2 and video3 are actually in your public folder!
   const videos = ["/video1.mp4", "/video2.mp4", "/video3.mp4"]; 
 
   useEffect(() => {
-    // 7000ms = 7 seconds. 
     const timer = setInterval(() => {
       setCurrentVideo((prev) => (prev + 1) % videos.length);
     }, 7000); 
@@ -25,14 +23,14 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800 flex flex-col">
       
-      {/* LOGO HEADER */}
-      <div className="bg-white py-3 px-6 shadow-sm flex justify-center md:justify-start items-center">
+      {/* LOGO HEADER (Reduced spacing) */}
+      <div className="bg-white py-2 px-6 shadow-sm flex justify-center md:justify-start items-center">
          <Link href="/">
            <Image 
              src="/logo.png" 
              alt="Smart4Us Logo" 
-             width={160} 
-             height={50} 
+             width={120} // Reduced width from 160 to 120
+             height={40} // Reduced height
              className="object-contain"
              priority 
            />
@@ -42,29 +40,29 @@ export default function Home() {
       <Navbar />
 
       {/* HERO WITH ROTATING VIDEOS (Moderate Size) */}
-      <section className="relative h-64 md:h-80 flex items-center justify-center text-center overflow-hidden">
+      <section className="relative h-56 md:h-72 flex items-center justify-center text-center overflow-hidden">
         
-        {/* The Video */}
+        {/* The Video - Added object-center to keep the subject in the middle */}
         <video
           key={currentVideo} 
           autoPlay
           loop
           muted
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover z-0"
+          className="absolute top-0 left-0 w-full h-full object-cover object-center z-0"
         >
           <source src={videos[currentVideo]} type="video/mp4" />
         </video>
         
-        {/* Dark Overlay so text is readable */}
-        <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
+        {/* Lighter Dark Overlay so the video is more visible */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black/40 z-10"></div>
 
-        {/* Text Content */}
-        <div className="relative z-20 text-white px-4 max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
+        {/* Text Content (Reduced sizes slightly so it doesn't cover the whole video) */}
+        <div className="relative z-20 text-white px-4 max-w-3xl mx-auto mt-4">
+          <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight drop-shadow-lg">
             Book Your Next Flight <span className="text-sky-400">with Ease</span>
           </h2>
-          <p className="text-sm md:text-lg text-gray-100 max-w-xl mx-auto drop-shadow-md">
+          <p className="text-xs md:text-sm text-gray-100 max-w-lg mx-auto drop-shadow-md">
             We find the best deals on domestic and international flights.
             Fill in your details below and get a quote instantly via WhatsApp.
           </p>
@@ -72,7 +70,7 @@ export default function Home() {
       </section>
 
       {/* FORM SECTION */}
-      <section className="px-4 -mt-10 pb-16 relative z-30 flex-grow">
+      <section className="px-4 -mt-8 pb-16 relative z-30 flex-grow">
         <div className="bg-white p-6 md:p-8 rounded-2xl shadow-2xl max-w-3xl mx-auto border border-gray-100">
           <div className="text-center mb-6">
             <h3 className="text-2xl font-bold text-slate-800">Request a Flight Quote</h3>
